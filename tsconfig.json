@@ -1,0 +1,32 @@
+{
+  // tsconfig เดียวกับ Lab 3 เพิ่ม "node" และโฟลเดอร์ server
+  "compilerOptions": {
+    // ไปรันที่ไหน
+    "target": "es2023",
+    "lib": ["ES2023", "DOM"],
+    "types": ["vite/client", "node"],
+
+    // แปลง JSX ให้ โดยไม่ต้อง import React ในทุกไฟล์
+    "jsx": "react-jsx",
+
+    // หาไฟล์ที่ import ยังไง (ให้ Vite เป็นคนรวมไฟล์)
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "verbatimModuleSyntax": true,
+    "allowImportingTsExtensions": true,
+    "moduleDetection": "force",
+
+    // tsc แค่ตรวจ ไม่สร้างไฟล์ (Vite เป็นคน build)
+    "noEmit": true,
+
+    // ตรวจเข้มแค่ไหน
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "erasableSyntaxOnly": true,
+    "skipLibCheck": true
+  },
+  // ตรวจไฟล์ไหน
+  "include": ["src", "server", "test", "vite.config.ts"]
+}
